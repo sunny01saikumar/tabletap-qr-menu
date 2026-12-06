@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golconda Biryani House</title>
+<meta name="description" content="Digital menu with WhatsApp ordering.">
+<meta name="theme-color" content="#0E5A45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5A45'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<div class="demo" id="demoBanner" hidden></div>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="top-text">
+      <h1 id="rName"></h1>
+      <p id="rTag"></p>
+    </div>
+    <div class="lang" role="group" id="langGroup">
+      <button type="button" data-act="lang" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-act="lang" data-lang="te" aria-pressed="false">తెలుగు</button>
+    </div>
+  </div>
+  <ul class="wrap facts" id="facts"></ul>
+</header>
+
+<div class="controls" id="controls">
+  <div class="wrap">
+    <div class="search-row">
+      <label class="search" for="q">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" autocomplete="off" data-i18n-ph="search" data-i18n-aria="search">
+      </label>
+      <button type="button" class="veg-toggle" id="vegBtn" data-act="veg" aria-pressed="false">
+        <span class="mark veg" aria-hidden="true"></span><span data-i18n="vegOnly"></span>
+      </button>
+    </div>
+    <nav class="chips" id="chips" data-i18n-aria="menu"></nav>
+  </div>
+</div>
+
+<main class="wrap" id="menu" tabindex="-1"></main>
+
+<footer class="wrap foot" id="foot"></footer>
+
+<div class="cartbar" id="cartbar" hidden>
+  <div class="wrap cartbar-inner">
+    <div class="cartbar-sum"><strong id="cbCount"></strong><span id="cbTotal"></span></div>
+    <button type="button" class="btn-primary" id="openCart" data-act="open"><span data-i18n="viewOrder"></span></button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="backdrop" data-act="close"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle" data-i18n="yourOrder"></h2>
+      <button type="button" class="btn-ghost" id="closeBtn" data-act="close" data-i18n="close"></button>
+    </div>
+    <div class="sheet-body">
+      <ul class="lines" id="lines"></ul>
+      <p class="empty" id="emptyMsg" data-i18n="empty" hidden></p>
+      <div class="total-row"><span data-i18n="total"></span><strong id="sheetTotal"></strong></div>
+
+      <div class="form">
+        <div class="field">
+          <label for="cName" data-i18n="name"></label>
+          <input id="cName" type="text" autocomplete="name" maxlength="60">
+        </div>
+        <fieldset class="field modes">
+          <legend class="sr" data-i18n="orderType"></legend>
+          <label class="mode"><input type="radio" name="mode" value="dinein" id="mDine"><span data-i18n="dinein"></span></label>
+          <label class="mode"><input type="radio" name="mode" value="takeaway" id="mTake"><span data-i18n="takeaway"></span></label>
+        </fieldset>
+        <div class="field" id="tableField">
+          <label for="cTable" data-i18n="table"></label>
+          <input id="cTable" type="text" maxlength="10" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cNote" data-i18n="note"></label>
+          <textarea id="cNote" rows="2" maxlength="200"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <p class="hint" id="sendHint" role="status"></p>
+      <a class="btn-wa" id="sendBtn" role="button" tabindex="0" target="_blank" rel="noopener" aria-disabled="true"><span data-i18n="send"></span></a>
+      <button type="button" class="btn-link" data-act="clear" data-i18n="clear"></button>
+    </div>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
